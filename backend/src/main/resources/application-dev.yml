@@ -1,0 +1,54 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ai_kb?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: root
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+
+rocketmq:
+  name-server: localhost:9876
+  producer:
+    group: ai-kb-producer
+
+elasticjob:
+  reg-center:
+    server-lists: localhost:2181
+    namespace: ai-kb-dev
+    connection-timeout-milliseconds: 10000
+    session-timeout-milliseconds: 10000
+  jobs:
+    failedDocRetryJob:
+      elastic-job-class: com.example.aikb.job.FailedDocRetryJob
+      cron: 0 0/5 * * * ?
+      sharding-total-count: 1
+      overwrite: true
+      description: Retry failed document processing tasks
+    staleDocCompensateJob:
+      elastic-job-class: com.example.aikb.job.StaleDocCompensateJob
+      cron: 30 0/5 * * * ?
+      sharding-total-count: 1
+      overwrite: true
+      description: Compensate uploaded or processing documents that have stopped progressing
+    tempFileCleanJob:
+      elastic-job-class: com.example.aikb.job.TempFileCleanJob
+      cron: 0 0 * * * ?
+      sharding-total-count: 1
+      overwrite: true
+      description: Clean expired temporary files
+    dailyUsageStatJob:
+      elastic-job-class: com.example.aikb.job.DailyUsageStatJob
+      cron: 0 10 0 * * ?
+      sharding-total-count: 1
+      overwrite: true
+      description: Aggregate user daily upload, question and token usage
+
+logging:
+  file:
+    name: logs/app.log
+  level:
+    com.example.aikb: INFO

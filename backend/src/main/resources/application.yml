@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: ai-knowledge-base
+  profiles:
+    active: dev
+
+server:
+  port: 8080
+
+app:
+  storage:
+    base-path: ../storage
+    temp-path: ../storage/tmp
+  ai:
+    provider: mock
+    base-url: ${AI_BASE_URL:https://api.openai.com/v1}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_CHAT_MODEL:mock-chat}
+    embedding-model: ${AI_EMBEDDING_MODEL:mock-embedding}
+    temperature: 0.2
+    timeout-seconds: 30
+    max-context-chars: 8000
+  elasticsearch:
+    host: http://localhost:9200
+    chunk-index-name: kb_document_chunk_v1
+    vector-dimensions: 16
+    auto-create-index: true
+    recreate-index-on-dimension-mismatch: false
+    hybrid-search-enabled: true
+    bm25-weight: 1.0
+    vector-weight: 1.0
+  upload:
+    daily-limit: 20
+  rag:
+    qa-cache-ttl-minutes: 30
+  jobs:
+    doc-auto-retry:
+      max-count: 3
+    failed-doc-retry:
+      batch-size: 50
+      min-age-minutes: 5
+    stale-doc-compensate:
+      batch-size: 50
+      min-age-minutes: 30
+    temp-file-clean:
+      retention-hours: 24
+      batch-size: 500
+
+sa-token:
+  token-name: Authorization
+  timeout: 604800
+  active-timeout: -1
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: true
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

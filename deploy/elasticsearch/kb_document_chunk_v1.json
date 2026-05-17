@@ -1,0 +1,24 @@
+{
+  "mappings": {
+    "properties": {
+      "chunkId": { "type": "keyword" },
+      "userId": { "type": "keyword" },
+      "knowledgeBaseId": { "type": "keyword" },
+      "documentId": { "type": "keyword" },
+      "documentName": { "type": "text", "analyzer": "standard" },
+      "chunkIndex": { "type": "integer" },
+      "content": { "type": "text", "analyzer": "standard" },
+      "contentPreview": { "type": "text", "analyzer": "standard" },
+      "contentHash": { "type": "keyword" },
+      "embedding": {
+        "type": "dense_vector",
+        "dims": 16,
+        "index": true,
+        "similarity": "cosine"
+      },
+      "tokenCount": { "type": "integer" },
+      "createdAt": { "type": "date" },
+      "updatedAt": { "type": "date" }
+    }
+  }
+}

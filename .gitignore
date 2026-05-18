@@ -17,3 +17,5 @@ storage/
 *.class
 *.jar
 *.war
+frontend/node_modules/
+frontend/dist/
